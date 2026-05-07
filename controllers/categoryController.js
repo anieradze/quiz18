@@ -1,9 +1,9 @@
-const Category = require("./models/Category");
+const Category = require("../models/Category");
 
-const createRecipe = async (req, res) => {
+const createCategory = async (req, res) => {
     try {
-        const newRecipe = await Recipe.create(req.body);
-        res.status(201).json(newRecipe);
+        const newCategory = await Category.create(req.body);
+        res.status(201).json(newCategory);
     } catch (err) {
         res.status(400).json({
             message: err.message,
@@ -14,7 +14,7 @@ const createRecipe = async (req, res) => {
 const getAllCategories = async (req, res) => {
     try {
         const allCategories = await Category.find();
-        res.status(200).json(allCategory);
+        res.status(200).json(allCategories);
     } catch (err) {
         res.status(400).json({
             message: err.message,
@@ -38,11 +38,11 @@ const getCategoryById = async (req, res) => {
 
 const updateCategory = async (req, res) => {
     try {
-        const updatedcategory = await Category.findByIdAndUpdate(
+        const updatedCategory = await Category.findByIdAndUpdate(
             req.params.id, req.body,
             {new: true, runValidators: true}
         );
-        if(!updatedcategory) {
+        if(!updatedCategory) {
             res.status(404).json({message: 'Category not found'});
         }
         res.status(200).json(updatedCategory);
@@ -55,11 +55,11 @@ const updateCategory = async (req, res) => {
 
 const deleteCategory = async (req, res) => {
     try {
-        const deletedcategory = await Category.findByIdAndDelete(req.params.id);
-        if(!deletedcategory) {
+        const deletedCategory = await Category.findByIdAndDelete(req.params.id);
+        if(!deleteCategory) {
             res.status(404).json({message: 'Category not found'});
         }
-        res.status(200).json(deletedcategory);
+        res.status(200).json(deletedCategory);
     } catch (err) {
         res.status(400).json({
             message: err.message,
